@@ -3,15 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Would You Rather?</title>
+    <meta name="description" content="Play a free Would You Rather game with fun questions from different categories.">
+    <title>Would You Rather? | Free Online Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#instructions">How to Play</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main id="home">
         <h1>Would You Rather?</h1>
 
-        <p>Which Would You Choose?</p>
+        <p>Make your choice and explore different scenarios.</p>
+
+        <label for="category">Category:</label>
+
+        <select id="category" onchange="changeCategory()">
+            <option value="all">All Questions</option>
+            <option value="superpowers">Superpowers</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="adventure">Adventure</option>
+        </select>
+
+        <p id="counter" aria-live="polite"></p>
+
+        <h2>Which Would You Choose?</h2>
 
         <div class="choices">
             <button id="choice1" onclick="choose(1)" aria-pressed="false">
@@ -23,8 +45,35 @@
             </button>
         </div>
 
+        <p id="result" aria-live="polite">Select an answer.</p>
+
         <button id="next" onclick="nextQuestion()">Next Question</button>
+        <button onclick="restart()">Restart</button>
+
+        <noscript>Enable JavaScript to play this game.</noscript>
     </main>
+
+    <section id="instructions">
+        <h2>How to Play</h2>
+        <p>Choose a category and select the answer you prefer.
+           Press Next Question to continue playing.
+           There are no right or wrong answers.</p>
+        <a href="#home">Return to Game</a>
+    </section>
+
+    <section id="about">
+        <h2>About</h2>
+        <p>Would You Rather is a free interactive game created
+           for a web development project. It can be played
+           alone or with friends.</p>
+        <p>No account is required, and the game does not
+           collect or save your answers.</p>
+    </section>
+
+    <footer>
+        <p>Would You Rather? | Web Development Project</p>
+        <a href="#home">Back to Top</a>
+    </footer>
 
     <script src="script.js"></script>
 
