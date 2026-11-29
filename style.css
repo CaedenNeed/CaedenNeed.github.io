@@ -3,30 +3,56 @@ body {
     font-family: Arial, sans-serif;
     text-align: center;
     margin: 0;
+    color: white;
 }
 
-main {
+header, footer {
+    background-color: #512523;
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+a {
+    color: white;
+}
+
+a:hover {
+    color: #edcccc;
+}
+
+main, section {
     background-color: #793735;
     max-width: 850px;
-    margin: 80px auto;
+    margin: 30px auto;
     padding: 25px;
     border-radius: 10px;
 }
 
 h1 {
-    background-color: #ac5d5b;
-    color: white;
+    background-color: #914947;
     font-size: 50px;
     padding: 25px;
     margin-top: 0;
 }
 
+h2 {
+    font-size: 24px;
+}
+
 p {
-    background-color: #edcccc;
-    display: inline-block;
-    padding: 8px 25px;
-    border-radius: 25px;
-    font-style: italic;
+    line-height: 1.6;
+}
+
+select {
+    padding: 8px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 5px;
 }
 
 .choices {
@@ -36,17 +62,25 @@ p {
 }
 
 button {
+    background-color: #edcccc;
+    color: black;
     cursor: pointer;
     border: 1px solid black;
     border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 16px;
 }
 
 .choices button {
     background-color: #ac5d5b;
-    color: black;
     font-size: 24px;
     padding: 40px 15px;
     flex: 1;
+    min-width: 0;
+}
+
+button:hover {
+    background-color: white;
 }
 
 .choices button:hover {
@@ -55,29 +89,45 @@ button {
 
 .choices button[aria-pressed="true"] {
     background-color: #edcccc;
+    border: 2px solid white;
 }
 
-#next {
-    background-color: #edcccc;
-    font-size: 18px;
-    padding: 15px 25px;
+#result {
+    min-height: 25px;
 }
 
-button:focus-visible {
+#counter {
+    font-size: 14px;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
     outline: 3px solid white;
     outline-offset: 3px;
+}
+
+footer {
+    margin-top: 30px;
 }
 
 @media (max-width: 600px) {
     .choices {
         flex-direction: column;
+        gap: 15px;
     }
 
     h1 {
         font-size: 32px;
     }
 
-    main {
+    main, section {
         margin: 20px;
+        padding: 15px;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
     }
 }
