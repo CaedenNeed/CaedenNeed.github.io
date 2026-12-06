@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Suggest a new question for Would You Rather.">
+    <title>Suggest a Question | Would You Rather?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="quickplay.html">Quick Play</a>
+            <a href="suggest.html">Suggest a Question</a>
+            <a href="index.html#instructions">How to Play</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Suggest a Question</h1>
+
+        <div id="formPage">
+            <p>Have an idea for a question? Share it below!</p>
+
+            <form id="suggestionForm">
+
+                <h2>Your Question</h2>
+
+                <label for="firstChoice">First choice:</label>
+                <input type="text" id="firstChoice"
+                    placeholder="Would you rather..." required>
+
+                <label for="secondChoice">Second choice:</label>
+                <input type="text" id="secondChoice"
+                    placeholder="Or..." required>
+
+                <h2>Your Information</h2>
+
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <p>This is a demonstration form.
+                   Your information is not sent or saved.</p>
+
+                <button type="submit">Submit Suggestion</button>
+
+            </form>
+        </div>
+
+        <div id="success" hidden>
+            <h2 tabindex="-1" id="successTitle">
+                Submission Complete!
+            </h2>
+
+            <p>Thank you for trying our suggestion form.</p>
+            <p>No information was sent or saved.</p>
+
+            <button onclick="resetForm()">
+                Submit Another Question
+            </button>
+
+            <p><a href="index.html">Return to Home</a></p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Would You Rather? | Web Development Project</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("suggestionForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            form.reset();
+
+            document.getElementById("formPage").hidden = true;
+            document.getElementById("success").hidden = false;
+            document.getElementById("successTitle").focus();
+        });
+
+        function resetForm() {
+            document.getElementById("success").hidden = true;
+            document.getElementById("formPage").hidden = false;
+            document.getElementById("firstChoice").focus();
+        }
+    </script>
+
+</body>
+</html>
