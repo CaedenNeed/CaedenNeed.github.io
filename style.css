@@ -131,3 +131,64 @@ footer {
         flex-wrap: wrap;
     }
 }
+
+nav {
+    flex-wrap: wrap;
+}
+
+form {
+    max-width: 450px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid black;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+form h2 {
+    text-align: center;
+}
+
+form button {
+    display: block;
+    margin: 20px auto;
+}
+
+input:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+#success {
+    padding: 30px 0;
+}
+
+#success h2 {
+    font-size: 30px;
+}
+
+#timer {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#endScreen {
+    padding: 30px 0;
+}
+
+#finalScore {
+    font-size: 22px;
+}
