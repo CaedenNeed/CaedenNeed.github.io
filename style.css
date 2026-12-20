@@ -192,3 +192,56 @@ input:focus-visible {
 #finalScore {
     font-size: 22px;
 }
+
+/* Shared logo and content page styles */
+.logo {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.page-image {
+    max-width: 100%;
+    height: auto;
+}
+
+.content-list {
+    max-width: 500px;
+    margin: 20px auto;
+    text-align: left;
+    line-height: 1.8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    table-layout: fixed;
+}
+
+caption {
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #edcccc;
+    padding: 10px;
+    overflow-wrap: break-word;
+}
+
+thead {
+    background-color: #512523;
+}
+
+#preview {
+    overflow-wrap: break-word;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}

@@ -10,12 +10,13 @@
 <body>
 
     <header>
+        <a href="index.html"><img class="logo" src="images/logo.svg" alt="Would You Rather? Home" width="180" height="60"></a>
         <nav aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="quickplay.html">Quick Play</a>
-            <a href="suggest.html">Suggest a Question</a>
-            <a href="index.html#instructions">How to Play</a>
-            <a href="index.html#about">About</a>
+            <a href="suggest.html" aria-current="page">Suggest a Question</a>
+            <a href="instructions.html">How to Play</a>
+            <a href="about.html">About</a>
         </nav>
     </header>
 
@@ -23,7 +24,7 @@
         <h1>Suggest a Question</h1>
 
         <div id="formPage">
-            <p>Have an idea for a question? Share it below!</p>
+            <p>Have an idea for a question? Try it below!</p>
 
             <form id="suggestionForm">
 
@@ -46,11 +47,13 @@
                 <input type="email" id="email" required>
 
                 <p>This is a demonstration form.
-                   Your information is not sent or saved.</p>
+                   Use sample information. Your information is not sent or saved.</p>
 
-                <button type="submit">Submit Suggestion</button>
+                <p id="formError" role="alert"></p>
+                <button type="submit" id="submitButton" disabled>Submit Suggestion</button>
 
             </form>
+            <noscript>Enable JavaScript to use this demonstration form.</noscript>
         </div>
 
         <div id="success" hidden>
@@ -58,6 +61,7 @@
                 Submission Complete!
             </h2>
 
+            <p id="preview"></p>
             <p>Thank you for trying our suggestion form.</p>
             <p>No information was sent or saved.</p>
 
@@ -76,10 +80,21 @@
 
     <script>
         const form = document.getElementById("suggestionForm");
+        document.getElementById("submitButton").disabled = false;
 
         form.addEventListener("submit", function(event) {
             event.preventDefault();
 
+            const first = document.getElementById("firstChoice").value.trim();
+            const second = document.getElementById("secondChoice").value.trim();
+
+            if (!first || !second) {
+                document.getElementById("formError").textContent = "Please enter both choices.";
+                return;
+            }
+
+            document.getElementById("preview").textContent = "Would you rather " + first + " or " + second + "?";
+            document.getElementById("formError").textContent = "";
             form.reset();
 
             document.getElementById("formPage").hidden = true;

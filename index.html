@@ -10,18 +10,20 @@
 <body>
 
     <header>
-    <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="quickplay.html">Quick Play</a>
-        <a href="suggest.html">Suggest a Question</a>
-        <a href="#instructions">How to Play</a>
-        <a href="#about">About</a>
-    </nav>
-</header>
+        <a href="index.html"><img class="logo" src="images/logo.svg" alt="Would You Rather? Home" width="180" height="60"></a>
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="quickplay.html">Quick Play</a>
+            <a href="suggest.html">Suggest a Question</a>
+            <a href="instructions.html">How to Play</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
 
     <main id="home">
         <h1>Would You Rather?</h1>
 
+        <img class="page-image" src="images/choices.svg" alt="Two choice cards with question marks" width="360" height="140">
         <p>Make your choice and explore different scenarios.</p>
 
         <label for="category">Category:</label>
@@ -55,22 +57,7 @@
         <noscript>Enable JavaScript to play this game.</noscript>
     </main>
 
-    <section id="instructions">
-        <h2>How to Play</h2>
-        <p>Choose a category and select the answer you prefer.
-           Press Next Question to continue playing.
-           There are no right or wrong answers.</p>
-        <a href="#home">Return to Game</a>
-    </section>
 
-    <section id="about">
-        <h2>About</h2>
-        <p>Would You Rather is a free interactive game created
-           for a web development project. It can be played
-           alone or with friends.</p>
-        <p>No account is required, and the game does not
-           collect or save your answers.</p>
-    </section>
 
     <footer>
         <p>Would You Rather? | Web Development Project</p>
